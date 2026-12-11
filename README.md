@@ -81,7 +81,13 @@ Ambas capturas son de geles de PCR y se presentan con el encabezado «Gel de aga
 
 [Vista orientada con regla](examples/img-5023/vista-orientada.png) · [Recorte limpio](examples/img-5023/recorte.png) · [Configuración](examples/img-5023/configuracion.json) · [Carril del marcador](examples/img-5023/carriles/01-100-pb.png) · [Carril M1](examples/img-5023/carriles/02-m1.png)
 
-[Ejemplo de IMG_5023 con la máscara de GelGenie y las tablas de cuantificación](examples/img-5023/gelgenie.md)
+**Máscara de GelGenie**
+
+Los contornos verdes marcan solo la banda más intensa de cada carril de muestra con una banda definida (M1–M6). El marcador de 100 pb se conserva completo, con las referencias usadas en dorado.
+
+<a href="examples/img-5023/comparacion-gelgenie.png"><img src="examples/img-5023/comparacion-gelgenie.png" width="820" alt="IMG_5023 con la máscara de GelGenie sobre la banda más intensa de M1 a M6 y el marcador a la izquierda"></a>
+
+[Tabla de cuantificación de las bandas principales (CSV)](examples/img-5023/cuantificacion-principales.csv) · [Método y calibración de IMG_5023](examples/img-5023/gelgenie.md)
 
 ## Cómo funciona
 
@@ -105,11 +111,11 @@ Usa nombres de salida nuevos en cada ejecución. Cada carpeta generada contiene 
 
 ## Ajustar brillo y contraste de forma opcional
 
-El ejemplo de **IMG_5280** muestra el recorte original arriba y el editado abajo, con los carriles alineados. Se aplicó **gamma 0,784** para aclarar los tonos medios y **contraste 0,98** para comprimir el rango tonal.
+En **IMG_4896**, el recorte original aparece arriba y el editado abajo, a la misma escala. Con **gamma 0,65** y **factor de contraste 0,95** se distinguen mejor las bandas tenues del marcador de 100 pb y el doblete de M4.
 
-<a href="examples/img-5280/comparacion.png"><img src="examples/img-5280/comparacion.png" width="820" alt="IMG_5280 con el recorte original arriba y el editado abajo, ambos con los carriles alineados"></a>
+<a href="examples/img-4896/comparacion.png"><img src="examples/img-4896/comparacion.png" width="820" alt="IMG_4896 antes y después del ajuste, con el marcador de 100 pb a la izquierda y los carriles alineados"></a>
 
-Para reproducir el ajuste, ejecuta el comando desde la raíz del repositorio.
+Para aplicar estos mismos valores a otra captura, añade al JSON de su recorte el campo `"ajuste_visual": {"modo": "manual", "gamma": 0.65, "contraste": 0.95}`. También puedes probar el flujo con la [configuración publicada de IMG_5280](examples/img-5280/configuracion-ajuste.json).
 
 ```powershell
 python scripts/rotular.py rotular examples/img-5280/configuracion-ajuste.json salida-img-5280-ajustada
