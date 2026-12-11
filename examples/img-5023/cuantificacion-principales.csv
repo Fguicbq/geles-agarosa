@@ -1,0 +1,7 @@
+﻿carril;rol;componente;centro_y_px;referencia_mas_cercana_pb;masa_referencia_ng;senal_muestra_ua;senal_referencia_ua;razon_senales;porc_senal_del_patron_mayor;max_rgb;pixeles_ge254;evaluacion;concentracion_ng_ul;extrapolacion_exploratoria_ng_ul
+M1;principal;31;725.1;500/517;14.55;361217.36;154458.06;2.339;233.9;255;227;saturada;;
+M2;principal;27;678.1;600;2.7;489312.51;23389.86;20.92;316.8;255;402;saturada;;
+M3;principal;32;725.0;500/517;14.55;469289.18;154458.06;3.038;303.8;255;422;saturada;;
+M4;principal;28;678.9;600;2.7;336349.51;23389.86;14.38;217.8;251;0;sobre el intervalo calibrado;;10.277
+M5;principal;30;714.3;500/517;14.55;433600.28;154458.06;2.807;280.7;255;954;saturada;;
+M6;principal;26;672.9;600;2.7;386774.11;23389.86;16.536;250.4;244;0;sobre el intervalo calibrado;;11.763

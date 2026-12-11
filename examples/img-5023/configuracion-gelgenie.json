@@ -1,0 +1,60 @@
+{
+  "imagen": "original.jpg",
+  "espejo": true,
+  "angulo": 1.3,
+  "recorte": {
+    "centro": [
+      2075,
+      1184
+    ],
+    "tamano": [
+      3270,
+      1180
+    ]
+  },
+  "material": "PCR",
+  "carriles": [
+    {
+      "x": 118,
+      "marcador": "100 pb"
+    },
+    {
+      "x": 391
+    },
+    {
+      "x": 663
+    },
+    {
+      "x": 935
+    },
+    {
+      "x": 1207
+    },
+    {
+      "x": 1484
+    },
+    {
+      "x": 1759
+    },
+    {
+      "x": 2028
+    },
+    {
+      "x": 2305
+    },
+    {
+      "x": 2580
+    },
+    {
+      "x": 2852
+    },
+    {
+      "x": 3127
+    }
+  ],
+  "ajuste_visual": {
+    "modo": "manual",
+    "gamma": 0.65,
+    "contraste": 0.95
+  }
+}

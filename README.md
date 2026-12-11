@@ -51,6 +51,8 @@ Ambas capturas son de geles de PCR y se presentan con el encabezado «Gel de aga
 
 [Vista orientada con regla](examples/img-5023/vista-orientada.png) · [Recorte limpio](examples/img-5023/recorte.png) · [Configuración](examples/img-5023/configuracion.json) · [Carril del marcador](examples/img-5023/carriles/01-100-pb.png) · [Carril M1](examples/img-5023/carriles/02-m1.png)
 
+[Ejemplo de IMG_5023 con la máscara de GelGenie y las tablas de cuantificación](examples/img-5023/gelgenie.md)
+
 ## Cómo funciona
 
 1. **Orientar.** La vista previa muestra la captura completa con reglas en píxeles. Si el marcador está a la derecha, el espejo horizontal lo lleva a la izquierda y revierte el orden de los carriles.
@@ -80,3 +82,7 @@ python scripts/rotular.py rotular examples/img-5280/configuracion-ajuste.json sa
 ```
 
 En `comparacion.png`, el recorte original queda arriba y el editado abajo, con idéntica alineación. Para decidir si conviene una curva en otra captura, el [modo automático](references/ajuste-visual.md) compara una banda tenue señalada con su fondo vecino y prueba primero los cambios más pequeños. Registra la decisión en `ajuste-visual.json`.
+
+## Cuantificar bandas con GelGenie de forma opcional
+
+Si necesitas comparar intensidades o estimar concentración, consulta las [buenas prácticas de captura y calibración](references/cuantificacion-gelgenie.md). El flujo abre GelGenie por separado, conserva el marcador y selecciona una banda principal por carril. Las bandas secundarias se incluyen solo cuando se solicitan. La máscara se puede obtener de la copia editada y la intensidad se mide sobre el recorte original.
