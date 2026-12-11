@@ -1,30 +1,57 @@
 # GelSnap
 
-Habilidad de Codex y script de Python para convertir una captura cruda de electroforesis en un recorte rotulado y una imagen por carril. El JPG original se conserva intacto. Los rótulos quedan fuera de la imagen del gel.
+GelSnap convierte una captura de electroforesis en un recorte rotulado y una imagen por carril. Puedes usarlo como skill, ejecutarlo directamente con Python o abrirlo desde el navegador. La captura original se conserva intacta.
 
-## Instalación rápida en Codex
+## Inicio rápido
 
-Pega esta línea en el chat de Codex.
+| Dónde trabajas | Cómo empezar |
+| --- | --- |
+| Asistente de IA en el navegador | Pega el mensaje de abajo con el enlace al repositorio. |
+| Asistente de terminal con soporte para Agent Skills | Instala `gelsnap` con el comando `npx skills`. |
+| Terminal con Python | Clona el repositorio y ejecuta el ejemplo local. |
+| Navegador con ejecución de Python | Abre el [cuaderno de Colab](https://colab.research.google.com/github/Fguicbq/GelSnap/blob/main/GelSnap.ipynb). |
+
+### Consultar a una IA con el enlace
+
+Adjunta un gel o pide usar el ejemplo público de IMG_5280. Pega este mensaje.
 
 ```text
-Instala la skill gelsnap desde https://github.com/Fguicbq/GelSnap para mi usuario.
+Usa GelSnap desde https://github.com/Fguicbq/GelSnap.
+Lee README.md y SKILL.md. Usa la captura adjunta o el ejemplo IMG_5280 si no adjunté una.
+Quiero un recorte rotulado con el marcador primero y una imagen por carril.
+Si puedes ejecutar Python, ejecuta el script del repositorio y entrégame los archivos.
+Si solo puedes consultar el repositorio, guíame con Colab o dame los comandos y
+el JSON necesario según los datos que puedas verificar.
 ```
 
-### Desde la terminal
+Si el chat puede abrir enlaces pero carece de un entorno de ejecución, puede explicar el flujo y preparar la configuración. El recorte se genera al ejecutar el script en Colab o en una terminal. Si el chat tampoco puede abrir GitHub, adjunta [SKILL.md](SKILL.md) y la captura para que pueda guiarte. Los asistentes que abren un clon local pueden empezar por [AGENTS.md](AGENTS.md).
 
-**Para todos tus proyectos**
+### Instalar como skill
+
+Con Node.js disponible, ejecuta desde el proyecto donde quieres usarla. El instalador permite elegir entre los agentes compatibles que detecte. La instalación normal es por proyecto. Añade `-g` para instalarla para tu usuario.
 
 ```sh
-npx skills add Fguicbq/GelSnap --skill gelsnap -a codex -g --copy
+npx skills add Fguicbq/GelSnap --skill gelsnap --copy
 ```
 
-**Solo para el proyecto actual** · Ejecuta desde su carpeta.
+Pide usar **gelsnap** en tu asistente. En Codex puedes invocarla con `$gelsnap`. La compatibilidad depende de que el agente cargue el formato Agent Skills y pueda ejecutar Python. [Estándar Agent Skills](https://agentskills.io/specification) · [CLI de instalación](https://github.com/vercel-labs/skills)
+
+### Ejecutar en cualquier terminal con Python
+
+Requiere Git y Python 3.11 o posterior. Si en tu equipo el intérprete se llama `python3` o usas `py -3` en Windows, usa ese comando en lugar de `python`.
 
 ```sh
-npx skills add Fguicbq/GelSnap --skill gelsnap -a codex --copy
+git clone https://github.com/Fguicbq/GelSnap.git
+cd GelSnap
+python -m pip install -r requirements.txt
+python scripts/rotular.py rotular examples/img-5280/configuracion-ajuste.json salida-img-5280
 ```
 
-El comando `npx` requiere Node.js. Para probar la skill, adjunta una captura y escribe `$gelsnap`. El script requiere Python 3.11 o posterior y Pillow 10.1 o posterior. [Skills en Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Skills CLI](https://github.com/vercel-labs/skills)
+Abre `salida-img-5280/comparacion.png` para ver el recorte original y el editado alineados. Para una captura propia, genera una vista con regla mediante `previsualizar` y prepara el JSON siguiendo [SKILL.md](SKILL.md#uso-del-script).
+
+### Ejecutar desde el navegador
+
+[Abre GelSnap en Colab](https://colab.research.google.com/github/Fguicbq/GelSnap/blob/main/GelSnap.ipynb) y ejecuta las celdas en orden. Puedes probar con IMG_5280 o cargar una captura propia, revisar la vista con reglas y descargar los resultados en un ZIP. Colab ejecuta el código y recibe las capturas en su entorno remoto. La opción de terminal permite trabajar con las capturas de forma local. [Cómo carga cuadernos Google Colab](https://research.google.com/colaboratory/faq.html)
 
 ## Actualizar y proponer mejoras
 
@@ -74,13 +101,13 @@ Ambas capturas son de geles de PCR y se presentan con el encabezado «Gel de aga
 Requiere Python 3.11 o posterior y Pillow 10.1 o posterior. Ejecuta desde la raíz del repositorio.
 
 ```powershell
-python -m pip install "Pillow>=10.1"
+python -m pip install -r requirements.txt
 python scripts/rotular.py previsualizar examples/img-5280/original.jpg img-5280-vista.png --espejo
 python scripts/rotular.py rotular examples/img-5280/configuracion.json salida-img-5280
 python scripts/rotular.py rotular examples/img-5023/configuracion.json salida-img-5023
 ```
 
-Usa nombres de salida nuevos en cada ejecución. Cada carpeta generada contiene `recorte.png`, `gel-rotulado.png`, `carriles/` con los 12 carriles y `trazabilidad.json`. El repositorio incluye dos tiras representativas por ejemplo. Para preparar otra captura con Codex, consulta [SKILL.md](SKILL.md).
+Usa nombres de salida nuevos en cada ejecución. Cada carpeta generada contiene `recorte.png`, `gel-rotulado.png`, `carriles/` con los 12 carriles y `trazabilidad.json`. El repositorio incluye dos tiras representativas por ejemplo. Para preparar otra captura, consulta [SKILL.md](SKILL.md).
 
 ## Ajustar brillo y contraste de forma opcional
 
