@@ -1,5 +1,5 @@
 ---
-name: geles-agarosa
+name: gelsnap
 description: Usa esta habilidad cuando el usuario pida preparar capturas crudas de geles de agarosa, encuadrar pozos y bandas, separar o rotular carriles, comparar un ajuste visual o, cuando se pida expresamente, medir bandas principales con GelGenie.
 ---
 
