@@ -53,12 +53,6 @@ Abre `salida-img-5280/comparacion.png` para ver el recorte original y el editado
 
 [Abre GelSnap en Colab](https://colab.research.google.com/github/Fguicbq/GelSnap/blob/main/GelSnap.ipynb) y ejecuta las celdas en orden. Puedes probar con IMG_5280 o cargar una captura propia, revisar la vista con reglas y descargar los resultados en un ZIP. Colab ejecuta el código y recibe las capturas en su entorno remoto. La opción de terminal permite trabajar con las capturas de forma local. [Cómo carga cuadernos Google Colab](https://research.google.com/colaboratory/faq.html)
 
-## Actualizar y proponer mejoras
-
-Para actualizar esta skill, vuelve a ejecutar el comando de instalación del mismo ámbito. Si instalaste clonando el repositorio, ejecuta `git pull --ff-only` dentro de ese clon.
-
-Para proponer una mejora, trabaja en una rama, modifica [SKILL.md](SKILL.md), el [script](scripts/rotular.py) o ambos, y reproduce IMG_5280 e IMG_5023 antes de abrir un pull request. Comprueba la ubicación del marcador, el orden de los carriles y la huella del original. Si el cambio afecta la geometría o el rotulado, incluye una figura que permita comparar el resultado.
-
 ## Ejemplos del laboratorio
 
 Ambas capturas son de geles de PCR y se presentan con el encabezado «Gel de agarosa 1,5 %» según la convención LEV. Los rótulos M1–M11 numeran las posiciones visibles después del reflejo. Los pozos con señal tenue o sin banda visible conservan su número.
@@ -111,13 +105,17 @@ Usa nombres de salida nuevos en cada ejecución. Cada carpeta generada contiene 
 
 ## Ajustar brillo y contraste de forma opcional
 
-La salida habitual conserva los niveles tonales. Para ver una comparación como la de IMG_5280, ejecuta:
+El ejemplo de **IMG_5280** muestra el recorte original arriba y el editado abajo, con los carriles alineados. Se aplicó **gamma 0,784** para aclarar los tonos medios y **contraste 0,98** para comprimir el rango tonal.
+
+<a href="examples/img-5280/comparacion.png"><img src="examples/img-5280/comparacion.png" width="820" alt="IMG_5280 con el recorte original arriba y el editado abajo, ambos con los carriles alineados"></a>
+
+Para reproducir el ajuste, ejecuta el comando desde la raíz del repositorio.
 
 ```powershell
 python scripts/rotular.py rotular examples/img-5280/configuracion-ajuste.json salida-img-5280-ajustada
 ```
 
-En `comparacion.png`, el recorte original queda arriba y el editado abajo, con idéntica alineación. Para decidir si conviene una curva en otra captura, el [modo automático](references/ajuste-visual.md) compara una banda tenue señalada con su fondo vecino y prueba primero los cambios más pequeños. Registra la decisión en `ajuste-visual.json`.
+La salida incluye `comparacion.png` y los parámetros aplicados en `ajuste-visual.json`. Para decidir si conviene una curva en otra captura, el [modo automático](references/ajuste-visual.md) compara una banda tenue señalada con su fondo vecino y prueba primero los cambios más pequeños.
 
 ## Cuantificar bandas con GelGenie de forma opcional
 
