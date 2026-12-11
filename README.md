@@ -1,4 +1,4 @@
-# Geles de agarosa
+# GelSnap
 
 Habilidad de Codex y script de Python para convertir una captura cruda de electroforesis en un recorte rotulado y una imagen por carril. El JPG original se conserva intacto. Los rótulos quedan fuera de la imagen del gel.
 
@@ -7,7 +7,7 @@ Habilidad de Codex y script de Python para convertir una captura cruda de electr
 Pega esta línea en el chat de Codex.
 
 ```text
-Instala la skill geles-agarosa desde https://github.com/Fguicbq/geles-agarosa para mi usuario.
+Instala la skill geles-agarosa desde https://github.com/Fguicbq/GelSnap para mi usuario.
 ```
 
 ### Desde la terminal
@@ -15,13 +15,13 @@ Instala la skill geles-agarosa desde https://github.com/Fguicbq/geles-agarosa pa
 **Para todos tus proyectos**
 
 ```sh
-npx skills add Fguicbq/geles-agarosa --skill geles-agarosa -a codex -g --copy
+npx skills add Fguicbq/GelSnap --skill geles-agarosa -a codex -g --copy
 ```
 
 **Solo para el proyecto actual** · Ejecuta desde su carpeta.
 
 ```sh
-npx skills add Fguicbq/geles-agarosa --skill geles-agarosa -a codex --copy
+npx skills add Fguicbq/GelSnap --skill geles-agarosa -a codex --copy
 ```
 
 El comando `npx` requiere Node.js. Para probar la skill, adjunta una captura y escribe `$geles-agarosa`. El script requiere Python 3.11 o posterior y Pillow 10.1 o posterior. [Skills en Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Skills CLI](https://github.com/vercel-labs/skills)
