@@ -10,6 +10,8 @@ import unicodedata
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from ajuste_visual import preparar_ajuste
+
 BACKGROUND = "#faf8f4"
 TEXT = "#282019"
 DETAIL = "#8c4e35"
@@ -163,6 +165,16 @@ def nombre_carril(carril):
     return f'{carril["carril_visible"]:02d}-{seguro}.png'
 
 
+def guardar_comparacion(salida, recorte, panel, carriles, lut):
+    with recorte.point(lut * 3) as editado:
+        editado.save(salida / "recorte-editado.png")
+        with dibujar_rotulos(editado, carriles, "Imagen editada") as inferior:
+            comparacion = Image.new("RGB", (panel.width, panel.height + inferior.height + 22), BACKGROUND)
+            comparacion.paste(panel, (0, 0))
+            comparacion.paste(inferior, (0, panel.height + 22))
+            comparacion.save(salida / "comparacion.png")
+
+
 def rotular(archivo, salida):
     validar_destino(salida)
     config = json.loads(archivo.read_text(encoding="utf-8-sig"))
@@ -185,10 +197,16 @@ def rotular(archivo, salida):
         recorte = recortar(imagen, config["recorte"], angulo)
         carriles = definir_carriles(config["carriles"], recorte.width, espejo)
         panel = dibujar_rotulos(recorte, carriles, titulo)
+        lut, ajuste = (preparar_ajuste(recorte, config["ajuste_visual"])
+                       if "ajuste_visual" in config else (None, None))
         salida.mkdir()
         (salida / "carriles").mkdir()
         recorte.save(salida / "recorte.png")
         panel.save(salida / "gel-rotulado.png")
+        if ajuste is not None:
+            (salida / "ajuste-visual.json").write_text(json.dumps(ajuste, ensure_ascii=False, indent=2), encoding="utf-8")
+            if lut is not None:
+                guardar_comparacion(salida, recorte, panel, carriles, lut)
         for c in carriles:
             izq, der = c["limites_x"]
             c["archivo"] = "carriles/" + nombre_carril(c)
@@ -197,6 +215,8 @@ def rotular(archivo, salida):
         datos = {"imagen_original": str(ruta), "sha256_original": original_sha,
                  "espejo_horizontal": espejo, "angulo_antihorario": angulo,
                  "recorte": config["recorte"], "titulo": titulo, "carriles": carriles}
+        if ajuste is not None:
+            datos["ajuste_visual"] = {"estado": ajuste["estado"], "registro": "ajuste-visual.json"}
         (salida / "trazabilidad.json").write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"{len(carriles)} carriles exportados en {salida}")
 

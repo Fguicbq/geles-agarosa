@@ -71,4 +71,12 @@ python scripts/rotular.py rotular examples/img-5023/configuracion.json salida-im
 
 Usa nombres de salida nuevos en cada ejecución. Cada carpeta generada contiene `recorte.png`, `gel-rotulado.png`, `carriles/` con los 12 carriles y `trazabilidad.json`. El repositorio incluye dos tiras representativas por ejemplo. Para preparar otra captura con Codex, consulta [SKILL.md](SKILL.md).
 
-El flujo termina en la presentación geométrica y el rotulado, con los niveles tonales de la captura.
+## Ajustar brillo y contraste de forma opcional
+
+La salida habitual conserva los niveles tonales. Para ver una comparación como la de IMG_5280, ejecuta:
+
+```powershell
+python scripts/rotular.py rotular examples/img-5280/configuracion-ajuste.json salida-img-5280-ajustada
+```
+
+En `comparacion.png`, el recorte original queda arriba y el editado abajo, con idéntica alineación. Para decidir si conviene una curva en otra captura, el [modo automático](references/ajuste-visual.md) compara una banda tenue señalada con su fondo vecino y prueba primero los cambios más pequeños. Registra la decisión en `ajuste-visual.json`.

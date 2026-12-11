@@ -1,6 +1,6 @@
 ---
 name: geles-agarosa
-description: Usa esta habilidad cuando el usuario pida preparar capturas crudas de geles de agarosa para visualización, encuadrar pozos y bandas, separar carriles o rotular marcadores de peso y muestras. El trabajo termina en la presentación geométrica y el rotulado.
+description: Usa esta habilidad cuando el usuario pida preparar capturas crudas de geles de agarosa, encuadrar pozos y bandas, separar o rotular carriles, o comparar el recorte original con un ajuste visual de brillo y contraste.
 ---
 
 # Preparar geles de agarosa
@@ -11,6 +11,7 @@ Trabaja sobre una captura original de un solo gel. Usa [el script de rotulado](s
 2. Define un recorte que conserve todos los pozos útiles y el tramo de migración visible. Endereza solo si se aprecia una inclinación y conserva las coordenadas. Para dos hileras de pozos, prepara un encuadre y un archivo de configuración por hilera. Numera las muestras de cada hilera desde M1 y registra su correspondencia con la captura.
 3. Coloca el tipo en el carril del marcador cuando esté documentado o el patrón sea claro frente a una referencia. En la convención LEV, λ presenta una banda única. Para 1 kb y 100 pb coteja el espaciado y la intensidad relativa con las fichas del laboratorio. Usa `por confirmar` cuando el patrón no alcance para identificarlo. Rotula cualquier segundo marcador como tal. Usa M1, M2, M3… para las muestras y respeta los IDs explícitos del usuario. Los nombres M identifican posiciones visuales y no establecen identidades biológicas.
 4. Usa `rotular` con una carpeta de salida nueva. Abre la figura y verifica que los rótulos caigan sobre sus pozos, el marcador quede primero y que el recorte conserve las bandas más bajas visibles. Entrega la figura rotulada, el recorte limpio, las tiras por carril y la trazabilidad si el usuario necesita revisarlas.
+5. Si se solicita brillo o contraste, lee [Ajuste tonal para presentación](references/ajuste-visual.md). Usa el modo automático con una banda tenue visible y su fondo vecino, o el modo manual para repetir una curva documentada. La comparación alinea ambos paneles y coloca el original arriba. Si el ajuste automático no aporta separación visual sin amplificar demasiado el fondo, entrega el original y el motivo registrado.
 
 ## Uso del script
 
@@ -40,4 +41,4 @@ El archivo de entrada tiene este formato. Sustituye las coordenadas de ejemplo p
 - Cada `x` es el centro del pozo en el **recorte final**, medido desde su borde izquierdo. Anota todos los carriles visibles para que el mapa de orden corresponda a la hilera completa. Las tiras se separan en los puntos medios entre centros consecutivos.
 - `material` admite `"ADN"` o `"PCR"` para los encabezados LEV de 1 % y 1,5 %, respectivamente. Si no hay registro, usa `null` para el título genérico. Un `titulo` explícito puede indicar otra condición documentada.
 
-La salida conserva el origen por SHA-256 y registra el espejo, el giro y el mapa de carriles. El script solo cambia la geometría y añade rótulos fuera del gel. El ajuste tonal, la densitometría y la cuantificación quedan fuera de esta habilidad. Usa un directorio de trabajo externo para copias y pruebas.
+La salida conserva el origen por SHA-256 y registra el espejo, el giro y el mapa de carriles. El ajuste tonal opcional solo afecta a las copias de presentación. Conserva el recorte original y los carriles separados para cualquier revisión posterior. La densitometría y la cuantificación quedan fuera de esta habilidad. Usa un directorio de trabajo externo para copias y pruebas.
