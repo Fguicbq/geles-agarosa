@@ -2,6 +2,35 @@
 
 Habilidad de Codex y script de Python para convertir una captura cruda de electroforesis en un recorte rotulado y una imagen por carril. El JPG original se conserva intacto. Los rótulos quedan fuera de la imagen del gel.
 
+## Añadir la habilidad a Codex
+
+1. Verifica que puedes abrir este repositorio en GitHub. Para clonar un repositorio privado necesitas iniciar sesión con una cuenta que tenga acceso.
+2. Clona el repositorio con el nombre de carpeta `geles-agarosa`. Para usarlo en todos tus proyectos, guárdalo en `~/.agents/skills/`. Para habilitarlo solo en un proyecto, guárdalo en `.agents/skills/` dentro de ese proyecto.
+3. Abre Codex y escribe `$geles-agarosa` en el mensaje. Si la habilidad todavía no aparece, reinicia Codex y vuelve a buscarla.
+
+Instalación personal en Windows con PowerShell
+
+```powershell
+$habilidades = Join-Path $env:USERPROFILE '.agents\skills'
+New-Item -ItemType Directory -Force -Path $habilidades | Out-Null
+git clone https://github.com/Fguicbq/geles-agarosa.git (Join-Path $habilidades 'geles-agarosa')
+```
+
+Instalación personal en macOS o Linux
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/Fguicbq/geles-agarosa.git "$HOME/.agents/skills/geles-agarosa"
+```
+
+La carpeta `geles-agarosa` debe contener [SKILL.md](SKILL.md) y [scripts/rotular.py](scripts/rotular.py). Para probarla en Codex, adjunta una captura cruda y pide «Usa `$geles-agarosa` para recortar este gel y rotular sus carriles». La ejecución del script requiere Python 3.11 o posterior y Pillow 10.1 o posterior. [Documentación de habilidades de Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+## Actualizar y proponer mejoras
+
+Para incorporar los cambios publicados, ejecuta `git pull --ff-only` dentro de la copia instalada. Si ya tienes otra copia local llamada `geles-agarosa`, revisa cuál está seleccionando Codex al invocarla.
+
+Para proponer una mejora, trabaja en una rama, modifica [SKILL.md](SKILL.md), el [script](scripts/rotular.py) o ambos, y reproduce IMG_5280 e IMG_5023 antes de abrir un pull request. Comprueba la ubicación del marcador, el orden de los carriles y la huella del original. Si el cambio afecta la geometría o el rotulado, incluye una figura que permita comparar el resultado.
+
 ## Ejemplos del laboratorio
 
 Ambas capturas son de geles de PCR y se presentan con el encabezado «Gel de agarosa 1,5 %» según la convención LEV. Los rótulos M1–M11 numeran las posiciones visibles después del reflejo. Los pozos con señal tenue o sin banda visible conservan su número.
