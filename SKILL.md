@@ -1,0 +1,43 @@
+---
+name: geles-agarosa
+description: Usa esta habilidad cuando el usuario pida preparar capturas crudas de geles de agarosa para visualización, encuadrar pozos y bandas, separar carriles o rotular marcadores de peso y muestras. El trabajo termina en la presentación geométrica y el rotulado.
+---
+
+# Preparar geles de agarosa
+
+Trabaja sobre una captura original de un solo gel. Usa [el script de rotulado](scripts/rotular.py) con Python 3.11 o posterior y Pillow 10.1 o posterior. Si `python` no está en el PATH en Codex Desktop, localiza el Python incluido mediante el cargador de dependencias del escritorio.
+
+1. Abre el original y revisa el carril del marcador, los pozos y las bandas débiles. Usa `previsualizar` para obtener reglas en píxeles. Genera la vista con `--espejo` si el marcador está a la derecha. El reflejo horizontal cambia el orden de los carriles de izquierda a derecha. Conserva la orientación cuando el marcador ya está a la izquierda.
+2. Define un recorte que conserve todos los pozos útiles y el tramo de migración visible. Endereza solo si se aprecia una inclinación y conserva las coordenadas. Para dos hileras de pozos, prepara un encuadre y un archivo de configuración por hilera. Numera las muestras de cada hilera desde M1 y registra su correspondencia con la captura.
+3. Coloca el tipo en el carril del marcador cuando esté documentado o el patrón sea claro frente a una referencia. En la convención LEV, λ presenta una banda única. Para 1 kb y 100 pb coteja el espaciado y la intensidad relativa con las fichas del laboratorio. Usa `por confirmar` cuando el patrón no alcance para identificarlo. Rotula cualquier segundo marcador como tal. Usa M1, M2, M3… para las muestras y respeta los IDs explícitos del usuario. Los nombres M identifican posiciones visuales y no establecen identidades biológicas.
+4. Usa `rotular` con una carpeta de salida nueva. Abre la figura y verifica que los rótulos caigan sobre sus pozos, el marcador quede primero y que el recorte conserve las bandas más bajas visibles. Entrega la figura rotulada, el recorte limpio, las tiras por carril y la trazabilidad si el usuario necesita revisarlas.
+
+## Uso del script
+
+```powershell
+python scripts/rotular.py previsualizar "gel.JPG" "vista.png" --espejo
+python scripts/rotular.py rotular "gel.json" "gel-procesado"
+```
+
+El archivo de entrada tiene este formato. Sustituye las coordenadas de ejemplo por las medidas en la captura.
+
+```json
+{
+  "imagen": "gel.JPG",
+  "espejo": true,
+  "angulo": 1,
+  "recorte": {"centro": [2001, 801], "tamano": [3085, 1067]},
+  "material": "PCR",
+  "carriles": [
+    {"x": 128, "marcador": "1 kb"},
+    {"x": 384},
+    {"x": 640, "etiqueta": "Control"}
+  ]
+}
+```
+
+- `imagen` puede ser absoluta o relativa al JSON. `centro` se mide tras aplicar la orientación EXIF y el espejo, y antes de enderezar. `angulo` gira el contenido en grados antihorarios alrededor de ese centro. `tamano` es el ancho y el alto finales en píxeles.
+- Cada `x` es el centro del pozo en el **recorte final**, medido desde su borde izquierdo. Anota todos los carriles visibles para que el mapa de orden corresponda a la hilera completa. Las tiras se separan en los puntos medios entre centros consecutivos.
+- `material` admite `"ADN"` o `"PCR"` para los encabezados LEV de 1 % y 1,5 %, respectivamente. Si no hay registro, usa `null` para el título genérico. Un `titulo` explícito puede indicar otra condición documentada.
+
+La salida conserva el origen por SHA-256 y registra el espejo, el giro y el mapa de carriles. El script solo cambia la geometría y añade rótulos fuera del gel. El ajuste tonal, la densitometría y la cuantificación quedan fuera de esta habilidad. Usa un directorio de trabajo externo para copias y pruebas.
